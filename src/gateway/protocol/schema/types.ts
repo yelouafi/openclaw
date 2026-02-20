@@ -123,6 +123,12 @@ import type {
 } from "./sessions.js";
 import type { PresenceEntrySchema, SnapshotSchema, StateVersionSchema } from "./snapshot.js";
 import type {
+  TaskStreamEventSchema,
+  TasksEmitParamsSchema,
+  TasksListParamsSchema,
+  TasksRespondParamsSchema,
+} from "./tasks.js";
+import type {
   WizardCancelParamsSchema,
   WizardNextParamsSchema,
   WizardNextResultSchema,
@@ -241,6 +247,10 @@ export type DeviceTokenRevokeParams = Static<typeof DeviceTokenRevokeParamsSchem
 export type ChatAbortParams = Static<typeof ChatAbortParamsSchema>;
 export type ChatInjectParams = Static<typeof ChatInjectParamsSchema>;
 export type ChatEvent = Static<typeof ChatEventSchema>;
+export type TaskStreamEvent = Static<typeof TaskStreamEventSchema>;
+export type TasksEmitParams = Static<typeof TasksEmitParamsSchema>;
+export type TasksListParams = Static<typeof TasksListParamsSchema>;
+export type TasksRespondParams = Static<typeof TasksRespondParamsSchema>;
 export type UpdateRunParams = Static<typeof UpdateRunParamsSchema>;
 export type TickEvent = Static<typeof TickEventSchema>;
 export type ShutdownEvent = Static<typeof ShutdownEventSchema>;

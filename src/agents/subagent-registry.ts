@@ -90,6 +90,41 @@ function suppressAnnounceForSteerRestart(entry?: SubagentRunRecord) {
   return entry?.suppressAnnounceReason === "steer-restart";
 }
 
+function emitSubagentTaskUpdate(entry: SubagentRunRecord) {
+  if (!entry.requesterSessionKey?.trim() || !entry.childSessionKey?.trim()) {
+    return;
+  }
+  const outcomeStatus = entry.outcome?.status;
+  const subtitle =
+    outcomeStatus === "ok"
+      ? "Completed"
+      : outcomeStatus === "timeout"
+        ? "Timed out"
+        : outcomeStatus === "error"
+          ? `Failed${entry.outcome?.error ? `: ${entry.outcome.error}` : ""}`
+          : "Finished";
+  void callGateway({
+    method: "tasks.emit",
+    params: {
+      sessionKey: entry.requesterSessionKey,
+      event: {
+        ui_event: "task_update",
+        taskId: entry.childSessionKey,
+        status: "completed",
+        subtitle,
+        detail: {
+          outcome: outcomeStatus ?? "unknown",
+          error: entry.outcome?.error,
+          runId: entry.runId,
+        },
+      },
+    },
+    timeoutMs: 10_000,
+  }).catch(() => {
+    // Best-effort only.
+  });
+}
+
 function startSubagentAnnounceCleanupFlow(runId: string, entry: SubagentRunRecord): boolean {
   if (!beginSubagentCleanup(runId)) {
     return false;
@@ -310,6 +345,8 @@ function ensureListener() {
     if (suppressAnnounceForSteerRestart(entry)) {
       return;
     }
+
+    emitSubagentTaskUpdate(entry);
 
     if (!startSubagentAnnounceCleanupFlow(evt.runId, entry)) {
       return;

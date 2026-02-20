@@ -1,13 +1,13 @@
-import { getChannelDock } from "../channels/dock.js";
 import type { OpenClawConfig } from "../config/config.js";
+import type { AnyAgentTool } from "./pi-tools.types.js";
+import type { SandboxToolPolicy } from "./sandbox.js";
+import { getChannelDock } from "../channels/dock.js";
 import { resolveChannelGroupToolsPolicy } from "../config/group-policy.js";
 import { resolveThreadParentSessionKey } from "../sessions/session-key-utils.js";
 import { normalizeMessageChannel } from "../utils/message-channel.js";
 import { resolveAgentConfig, resolveAgentIdFromSessionKey } from "./agent-scope.js";
 import { compileGlobPatterns, matchesAnyGlobPattern } from "./glob-pattern.js";
-import type { AnyAgentTool } from "./pi-tools.types.js";
 import { pickSandboxToolPolicy } from "./sandbox-tool-policy.js";
-import type { SandboxToolPolicy } from "./sandbox.js";
 import { expandToolGroups, normalizeToolName } from "./tool-policy.js";
 
 function makeToolPolicyMatcher(policy: SandboxToolPolicy) {
@@ -87,7 +87,13 @@ export function resolveSubagentToolPolicy(cfg?: OpenClawConfig, depth?: number):
   const effectiveDepth = typeof depth === "number" && depth >= 0 ? depth : 1;
   const baseDeny = resolveSubagentDenyList(effectiveDepth, maxSpawnDepth);
   const deny = [...baseDeny, ...(Array.isArray(configured?.deny) ? configured.deny : [])];
-  const allow = Array.isArray(configured?.allow) ? configured.allow : undefined;
+  const allowBase = Array.isArray(configured?.allow) ? [...configured.allow] : undefined;
+  // If subagents use an explicit allowlist, keep task_event available by default
+  // so they can emit structured live task updates.
+  const allow =
+    allowBase && allowBase.length > 0 && !allowBase.includes("task_event")
+      ? [...allowBase, "task_event"]
+      : allowBase;
   return { allow, deny };
 }
 

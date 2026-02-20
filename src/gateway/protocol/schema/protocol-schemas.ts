@@ -130,6 +130,12 @@ import {
 } from "./sessions.js";
 import { PresenceEntrySchema, SnapshotSchema, StateVersionSchema } from "./snapshot.js";
 import {
+  TaskStreamEventSchema,
+  TasksEmitParamsSchema,
+  TasksListParamsSchema,
+  TasksRespondParamsSchema,
+} from "./tasks.js";
+import {
   WizardCancelParamsSchema,
   WizardNextParamsSchema,
   WizardNextResultSchema,
@@ -256,6 +262,10 @@ export const ProtocolSchemas: Record<string, TSchema> = {
   ChatAbortParams: ChatAbortParamsSchema,
   ChatInjectParams: ChatInjectParamsSchema,
   ChatEvent: ChatEventSchema,
+  TaskStreamEvent: TaskStreamEventSchema,
+  TasksEmitParams: TasksEmitParamsSchema,
+  TasksListParams: TasksListParamsSchema,
+  TasksRespondParams: TasksRespondParamsSchema,
   UpdateRunParams: UpdateRunParamsSchema,
   TickEvent: TickEventSchema,
   ShutdownEvent: ShutdownEventSchema,

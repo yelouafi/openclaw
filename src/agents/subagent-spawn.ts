@@ -295,6 +295,32 @@ export async function spawnSubagentDirect(
     expectsCompletionMessage: params.expectsCompletionMessage === true,
   });
 
+  // Best-effort: publish structured task spawn event for live UIs.
+  try {
+    await callGateway({
+      method: "tasks.emit",
+      params: {
+        sessionKey: requesterInternalKey,
+        event: {
+          ui_event: "task_spawned",
+          task: {
+            id: childSessionKey,
+            sessionKey: childSessionKey,
+            routeSessionKey: childSessionKey,
+            type: "subagent",
+            title: label || task || "Sub-agent task",
+            subtitle: task,
+            status: "active",
+            runId: childRunId,
+          },
+        },
+      },
+      timeoutMs: 10_000,
+    });
+  } catch {
+    // Keep spawn success even if live task update delivery fails.
+  }
+
   return {
     status: "accepted",
     childSessionKey,

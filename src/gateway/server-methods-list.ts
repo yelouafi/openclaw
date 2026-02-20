@@ -91,6 +91,9 @@ const BASE_METHODS = [
   "chat.history",
   "chat.abort",
   "chat.send",
+  "tasks.emit",
+  "tasks.list",
+  "tasks.respond",
 ];
 
 export function listGatewayMethods(): string[] {
@@ -102,6 +105,7 @@ export const GATEWAY_EVENTS = [
   "connect.challenge",
   "agent",
   "chat",
+  "task",
   "presence",
   "tick",
   "talk.mode",

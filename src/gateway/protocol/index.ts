@@ -200,6 +200,14 @@ import {
   TalkModeParamsSchema,
   type TickEvent,
   TickEventSchema,
+  type TaskStreamEvent,
+  TaskStreamEventSchema,
+  type TasksEmitParams,
+  TasksEmitParamsSchema,
+  type TasksListParams,
+  TasksListParamsSchema,
+  type TasksRespondParams,
+  TasksRespondParamsSchema,
   type UpdateRunParams,
   UpdateRunParamsSchema,
   type WakeParams,
@@ -368,6 +376,10 @@ export const validateChatSendParams = ajv.compile(ChatSendParamsSchema);
 export const validateChatAbortParams = ajv.compile<ChatAbortParams>(ChatAbortParamsSchema);
 export const validateChatInjectParams = ajv.compile<ChatInjectParams>(ChatInjectParamsSchema);
 export const validateChatEvent = ajv.compile(ChatEventSchema);
+export const validateTasksEmitParams = ajv.compile<TasksEmitParams>(TasksEmitParamsSchema);
+export const validateTasksListParams = ajv.compile<TasksListParams>(TasksListParamsSchema);
+export const validateTasksRespondParams = ajv.compile<TasksRespondParams>(TasksRespondParamsSchema);
+export const validateTaskStreamEvent = ajv.compile<TaskStreamEvent>(TaskStreamEventSchema);
 export const validateUpdateRunParams = ajv.compile<UpdateRunParams>(UpdateRunParamsSchema);
 export const validateWebLoginStartParams =
   ajv.compile<WebLoginStartParams>(WebLoginStartParamsSchema);
@@ -496,6 +508,10 @@ export {
   ChatHistoryParamsSchema,
   ChatSendParamsSchema,
   ChatInjectParamsSchema,
+  TaskStreamEventSchema,
+  TasksEmitParamsSchema,
+  TasksListParamsSchema,
+  TasksRespondParamsSchema,
   UpdateRunParamsSchema,
   TickEventSchema,
   ShutdownEventSchema,
@@ -605,4 +621,8 @@ export type {
   PollParams,
   UpdateRunParams,
   ChatInjectParams,
+  TaskStreamEvent,
+  TasksEmitParams,
+  TasksListParams,
+  TasksRespondParams,
 };

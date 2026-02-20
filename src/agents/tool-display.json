@@ -279,6 +279,11 @@
         "steer": { "label": "steer", "detailKeys": ["target"] }
       }
     },
+    "task_event": {
+      "emoji": "🧩",
+      "title": "Task Event",
+      "detailKeys": ["action", "sessionKey", "taskId", "status"]
+    },
     "session_status": {
       "emoji": "📊",
       "title": "Session Status",
